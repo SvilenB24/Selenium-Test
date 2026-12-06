@@ -1,5 +1,4 @@
 import base.BaseTest;
-import base.WebApp;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -33,9 +32,9 @@ public class NavigationBarTests extends BaseTest {
     public void navigateToProductsAndVerifyTitle() {
         loginAsAdmin();
         webApp.navigationBar().clickOnTheCatalogLink();
-        webApp.navigationBar().clickOnCategoriesLink();
+        webApp.navigationBar().clickOnProductsLink();
 
-        String pageTitle = webApp.categoriesPage().getPageTitle();
+        String pageTitle = webApp.productsPage().getPageTitle();
         Assert.assertEquals(pageTitle, "Products", "Page title should be 'Products'");
     }
     

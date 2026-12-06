@@ -88,28 +88,8 @@ and quits it in `@AfterMethod`, so no test inherits another's session.
 | `LoginTest` | admin login | dashboard greets the logged-in user |
 | `navigateToCategoriesAndVerifyTitle` | Catalog → Categories | title is `Categories` |
 | `navigateToCategoriesAndBackToHome` | Catalog → Categories → Back to home | title returns to `Dashboard` |
-| `navigateToProductsAndVerifyTitle` | Catalog → Products | title is `Products` — ⚠️ see below |
+| `navigateToProductsAndVerifyTitle` | Catalog → Products | title is `Products` |
 | `navigateToProductsAndBackToHome` | Catalog → Products → Back to home | title returns to `Dashboard` |
-
-## Known defect in this suite
-
-`navigateToProductsAndVerifyTitle` **fails, and the test is at fault, not the
-application.** It clicks `clickOnCategoriesLink()` and reads
-`categoriesPage().getPageTitle()`, then asserts the title is `"Products"`:
-
-```java
-webApp.navigationBar().clickOnCategoriesLink();   // goes to Categories
-String pageTitle = webApp.categoriesPage().getPageTitle();
-Assert.assertEquals(pageTitle, "Products");       // expects Products
-```
-
-The expected value was updated when the test was copied; the two steps above it
-were not. It is a copy-paste defect and can never pass. The fix is to click
-`clickOnProductsLink()` and read `productsPage()`.
-
-It is listed here rather than quietly left in place: a suite that reports a red
-test for a reason nobody has written down is worse than one with a documented
-defect.
 
 ## Running the tests
 
@@ -145,16 +125,16 @@ The browser is visible while the tests run; there is no headless mode yet.
   failure.
 - **Every navigation test logs in again** through the UI. Reusing a session
   would cut the runtime several times over.
-- The Maven `artifactId` is still `Lecture7PageObjectModel34` from the exercise
-  this grew out of, and `NavigationBarTests` carries an unused
-  `import base.WebApp`.
+- The Maven `artifactId` is still `Lecture7PageObjectModel34`, from the exercise
+  this grew out of.
 
 ## Attribution
 
-`src/main/java/utils/WaitTool.java` is **not my own work.** It is a widely
-circulated utility class by Chon Chung, Mark Collin, Andre and Tarun Kumar,
-licensed under the Apache License 2.0, and it is included here unmodified apart
-from the Selenium 4 `Duration` API. Everything else in this repository is mine.
+`src/main/java/utils/WaitTool.java` is **not my own work.** It is an openly
+published utility class by Chon Chung, Mark Collin, Andre and Tarun Kumar,
+licensed under the Apache License 2.0, supplied as part of the course materials
+and included here unmodified apart from the Selenium 4 `Duration` API.
+Everything else in this repository is mine.
 
 ## Author
 
